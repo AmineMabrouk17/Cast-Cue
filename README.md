@@ -25,6 +25,10 @@ Bookmark movies, series, and individual episodes, follow your progress, rate the
 
 ---
 
+
+https://github.com/user-attachments/assets/98a1873f-5902-46a6-aef2-ebeebef0486f
+
+
 ## ✨ Why Cast n Cue?
 
 Watching TV is one thing — **keeping up with it** is another. Cast n Cue is a personal media tracker built for people who juggle a dozen shows at once and need one calm place to hold it all:
