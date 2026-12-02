@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
 import { LandingPage } from "@/components/home/landing-page";
 import { getHeroSlides, getTrendingWithDetails } from "@/lib/hero";
-import { getServerSession } from "@/lib/session";
 
 export const dynamic = "force-dynamic";
 
@@ -25,9 +23,6 @@ export const metadata: Metadata = {
 };
 
 export default async function Home() {
-	const session = await getServerSession();
-	if (session) redirect("/dashboard");
-
 	const [slides, trendingMovies, trendingSeries] = await Promise.all([
 		getHeroSlides(),
 		getTrendingWithDetails("movie", 12),

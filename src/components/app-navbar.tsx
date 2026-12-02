@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { Avatar } from "@heroui/react/avatar";
 import {
 	Dropdown,
@@ -17,6 +17,7 @@ import { Label } from "@heroui/react/label";
 import { Separator } from "@heroui/react/separator";
 import { authClient } from "@/lib/auth-client";
 import { Logo } from "./logo";
+import { NavLink } from "./nav-link";
 
 const NAV_LINKS = [
 	{ href: "/", label: "Home" },
@@ -31,11 +32,6 @@ const ACCOUNT_LINKS = [
 	{ href: "/dashboard/stats", label: "Stats" },
 	{ href: "/dashboard/settings", label: "Settings" },
 ] as const;
-
-function isActive(href: string, pathname: string): boolean {
-	if (href === "/" || href === "/dashboard") return pathname === href;
-	return pathname === href || pathname.startsWith(`${href}/`);
-}
 
 function initials(name: string) {
 	return name
@@ -123,7 +119,9 @@ const ICON_BUTTON_CLASS =
 	"flex size-11 items-center justify-center rounded-full border border-border text-foreground transition-colors duration-300 hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
 const MOBILE_LINK_CLASS =
-	"block rounded-lg px-3 py-2 text-sm text-muted transition-colors duration-300 hover:bg-accent-surface hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent";
+	"block rounded-lg px-3 py-2 text-sm transition-colors duration-300 hover:bg-accent-surface hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent";
+const MOBILE_NAV_LINK_CLASS =
+	"block rounded-lg px-3 py-2 text-sm transition-colors duration-300 hover:bg-accent-surface hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent";
 
 function DashboardIcon({ className }: { className?: string }) {
 	return (
@@ -204,7 +202,6 @@ function SignOutIcon({ className }: { className?: string }) {
 
 export function AppNavbar() {
 	const router = useRouter();
-	const pathname = usePathname();
 	const { data: session, isPending } = authClient.useSession();
 	const user = session?.user;
 	const [menuOpen, setMenuOpen] = useState(false);
@@ -251,16 +248,15 @@ export function AppNavbar() {
 				<Logo />
 				<nav aria-label="Primary" className="hidden items-center gap-8 lg:flex">
 					{visibleLinks.map((link) => (
-						<Link
+						<NavLink
 							key={link.href}
 							href={link.href}
-							aria-current={isActive(link.href, pathname) ? "page" : undefined}
-							className={`flex min-h-11 items-center text-sm font-medium transition-colors duration-300 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
-								isActive(link.href, pathname) ? "text-foreground" : "text-muted"
-							}`}
+							className="flex min-h-11 items-center text-sm font-medium transition-colors duration-300 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+							activeClassName="text-foreground"
+							inactiveClassName="text-muted"
 						>
 							{link.label}
-						</Link>
+						</NavLink>
 					))}
 				</nav>
 				<div className="flex items-center gap-2">
@@ -339,15 +335,16 @@ export function AppNavbar() {
 				>
 					<div className="mx-auto flex w-full max-w-7xl flex-col gap-1 px-4 py-4 sm:px-6">
 						{visibleLinks.map((link) => (
-							<Link
+							<NavLink
 								key={link.href}
 								href={link.href}
-								aria-current={isActive(link.href, pathname) ? "page" : undefined}
-								className={`${MOBILE_LINK_CLASS} ${isActive(link.href, pathname) ? "bg-accent-surface text-foreground" : ""}`}
+								className={MOBILE_NAV_LINK_CLASS}
+								activeClassName="bg-accent-surface text-foreground"
+								inactiveClassName="text-muted"
 								onClick={closeMenu}
 							>
 								{link.label}
-							</Link>
+							</NavLink>
 						))}
 						<div className="my-2 border-t border-border" />
 						<p className="px-3 pb-1 text-xs font-medium uppercase tracking-widest text-muted">
