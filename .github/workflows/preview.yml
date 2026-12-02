@@ -6,6 +6,12 @@ on:
       - opened
       - synchronize
       - reopened
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Pull request number to rebuild the preview for
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -13,7 +19,7 @@ permissions:
   issues: write
 
 concurrency:
-  group: preview-pr-${{ github.event.pull_request.number }}
+  group: preview-pr-${{ github.event.pull_request.number || inputs.pr }}
   cancel-in-progress: true
 
 jobs:
@@ -51,8 +57,8 @@ jobs:
         run: |
           set -o pipefail
           pnpm exec wrangler versions upload \
-            --preview-alias "pr-${{ github.event.pull_request.number }}" \
-            --message "PR #${{ github.event.pull_request.number }} · ${{ github.event.pull_request.head.sha }}" \
+            --preview-alias "pr-${{ github.event.pull_request.number || inputs.pr }}" \
+            --message "PR #${{ github.event.pull_request.number || inputs.pr }} · ${{ github.event.pull_request.head.sha || github.sha }}" \
             2>&1 | tee /tmp/preview-upload.log
           URL=$(sed 's/\x1b\[[0-9;]*m//g' /tmp/preview-upload.log | grep -oE 'https://[^ ]+\.workers\.dev' | tail -n 1)
           if [ -z "$URL" ]; then
@@ -65,9 +71,9 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
-          PR: ${{ github.event.pull_request.number }}
+          PR: ${{ github.event.pull_request.number || inputs.pr }}
           URL: ${{ steps.upload.outputs.url }}
-          SHA: ${{ github.event.pull_request.head.sha }}
+          SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           set -euo pipefail
           marker="<!-- cast-cue-preview -->"
