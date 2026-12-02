@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "./logo";
+import { NavLink } from "./nav-link";
 
 const BROWSE_LINKS = [
 	{ href: "/", label: "Home" },
@@ -15,6 +16,9 @@ const APP_LINKS = [
 ] as const;
 
 const LINK_CLASS = "text-sm text-muted transition-colors duration-300 hover:text-foreground";
+const BROWSE_LINK_CLASS = "text-sm transition-colors duration-300 hover:text-foreground";
+const INACTIVE_LINK_CLASS = "text-muted";
+const ACTIVE_LINK_CLASS = "font-medium text-foreground";
 const HEADING_CLASS = "text-sm font-semibold uppercase tracking-widest text-foreground";
 
 export function AppFooter() {
@@ -33,9 +37,14 @@ export function AppFooter() {
 					<ul className="flex flex-col gap-2 pt-3">
 						{BROWSE_LINKS.map((link) => (
 							<li key={link.href}>
-								<Link href={link.href} className={LINK_CLASS}>
+								<NavLink
+									href={link.href}
+									className={BROWSE_LINK_CLASS}
+									activeClassName={ACTIVE_LINK_CLASS}
+									inactiveClassName={INACTIVE_LINK_CLASS}
+								>
 									{link.label}
-								</Link>
+								</NavLink>
 							</li>
 						))}
 					</ul>
