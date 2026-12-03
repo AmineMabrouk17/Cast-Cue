@@ -26,7 +26,10 @@ Bookmark movies, series, and individual episodes, follow your progress, rate the
 ---
 
 
-https://github.com/user-attachments/assets/98a1873f-5902-46a6-aef2-ebeebef0486f
+
+
+https://github.com/user-attachments/assets/191df34c-1391-4e69-b7ab-ec9db0485f4b
+
 
 
 ## ✨ Why Cast n Cue?
